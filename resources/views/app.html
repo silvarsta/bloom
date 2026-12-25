@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#FFFCF6">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+            rel="stylesheet"
+        >
+
+        <script>
+            (() => {
+                // Only apply dark appearance preference inside admin dashboard/auth routes
+                if (location.pathname.startsWith('/dashboard') || location.pathname.startsWith('/login') || location.pathname.startsWith('/register')) {
+                    let saved;
+                    try { saved = localStorage['flux.appearance']; } catch {}
+                    const media = matchMedia('(prefers-color-scheme: dark)');
+                    const dark = saved ? saved === 'dark' : media.matches;
+                    const html = document.documentElement;
+                    html.classList.toggle('dark', dark);
+                    html.style.colorScheme = dark ? 'dark' : 'light';
+                }
+            })();
+        </script>
+
+        {{ vite_react_refresh() }}
+        {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
+        {{ inertia_head }}
+    </head>
+    <body class="antialiased">
+        {{ inertia }}
+    </body>
+</html>

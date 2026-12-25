@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+@import '@fluxui-dev/react/flux.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@theme {
+    --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans--font-feature-settings: 'ss06', 'ss07';
+}
+
+:root {
+    --font-cormorant: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-dm-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --bg-ivory: #fffcf6;
+    --bg-alabaster: #f7f1e7;
+    --bg-linen: #efe6d8;
+    --petal-pink: #f5dce5;
+    --vintage-rose: #bd8499;
+    --vintage-rose-deep: #9c657a;
+    --pistachio: #ced9b7;
+    --butter-yellow: #f7e6a9;
+    --ribbon-blue: #c5d6e4;
+    --warm-mocha: #a18a76;
+    --ink-blackberry: #40343f;
+    --ink-muted: #6b5b69;
+    --hairline: rgba(64, 52, 63, 0.13);
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    body {
+        font-family: var(--font-dm-sans);
+        overflow-x: clip;
+    }
+
+    .bloom-surface h1,
+    .bloom-surface h2,
+    .bloom-surface h3,
+    .font-editorial {
+        font-family: var(--font-cormorant);
+    }
+
+    ::selection {
+        background-color: var(--petal-pink);
+        color: var(--ink-blackberry);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--vintage-rose-deep);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+.skip-link:focus {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 100;
+    padding: 12px 20px;
+    background-color: var(--ink-blackberry);
+    color: var(--bg-ivory);
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: 0 12px 30px rgba(64, 52, 63, 0.2);
+}
+
+.atelier-paper-texture {
+    background-image:
+        radial-gradient(circle at 18% 22%, rgba(245, 220, 229, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 84% 72%, rgba(206, 217, 183, 0.2) 0%, transparent 46%),
+        radial-gradient(circle at 60% 15%, rgba(247, 230, 169, 0.16) 0%, transparent 42%);
+}
+
+.paper-edge-top {
+    clip-path: polygon(
+        0% 34px,
+        12% 18px,
+        28% 28px,
+        46% 8px,
+        67% 24px,
+        85% 10px,
+        100% 26px,
+        100% 100%,
+        0% 100%
+    );
+}
+
+.bloom-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 48px;
+    padding: 0.85rem 1.85rem;
+    border-radius: 9999px;
+    background-color: var(--ink-blackberry);
+    color: var(--bg-ivory);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition:
+        background-color 0.35s var(--ease-editorial),
+        color 0.35s var(--ease-editorial),
+        box-shadow 0.35s var(--ease-editorial),
+        transform 0.35s var(--ease-editorial);
+}
+
+.bloom-cta-primary:hover {
+    background-color: var(--vintage-rose-deep);
+    box-shadow: 0 14px 32px -12px rgba(156, 101, 122, 0.52);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .bloom-cta-primary:hover {
+        transform: translateY(-2px);
+    }
+    .bloom-cta-primary:active {
+        transform: translateY(0);
+    }
+}
+
+.bloom-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(64, 52, 63, 0.24);
+    background-color: rgba(255, 252, 246, 0.72);
+    color: var(--ink-blackberry);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition:
+        background-color 0.3s var(--ease-editorial),
+        border-color 0.3s var(--ease-editorial),
+        transform 0.3s var(--ease-editorial);
+}
+
+.bloom-cta-secondary:hover {
+    background-color: var(--petal-pink);
+    border-color: var(--vintage-rose);
+}
+
+@keyframes gentleFloat {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(0, -10px, 0) rotate(2.2deg);
+    }
+}
+
+@keyframes gentleDriftReverse {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(-1.5deg);
+    }
+    50% {
+        transform: translate3d(4px, 9px, 0) rotate(1.5deg);
+    }
+}
+
+.float-ambient {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: gentleFloat 7.5s ease-in-out infinite;
+    }
+}
+
+.float-ambient-delayed {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: gentleDriftReverse 9s ease-in-out infinite;
+    }
+}
+
+dialog.bloom-dialog {
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: min(92vw, 680px);
+    width: 100%;
+    color: var(--ink-blackberry);
+}
+
+dialog.bloom-dialog::backdrop {
+    background: rgba(64, 52, 63, 0.42);
+    backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog.bloom-dialog {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+        transition:
+            opacity 0.28s var(--ease-editorial),
+            transform 0.32s var(--ease-editorial),
+            display 0.28s allow-discrete,
+            overlay 0.28s allow-discrete;
+    }
+    dialog.bloom-dialog[open] {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    @starting-style {
+        dialog.bloom-dialog[open] {
+            opacity: 0;
+            transform: translateY(14px) scale(0.985);
+        }
+    }
+}
